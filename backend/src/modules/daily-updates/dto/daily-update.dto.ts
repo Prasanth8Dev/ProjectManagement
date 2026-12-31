@@ -12,6 +12,8 @@ import {
   Max,
   IsInt,
   IsNotEmpty,
+  IsIn,
+  Matches,
   MaxLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -44,6 +46,22 @@ export class DailyUpdateTaskDto {
   notes?: string;
 }
 
+const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export class WorkBreakDto {
+  @ApiProperty({ enum: ['LUNCH', 'BREAK'] })
+  @IsIn(['LUNCH', 'BREAK'])
+  type: 'LUNCH' | 'BREAK';
+
+  @ApiProperty({ example: '13:00' })
+  @Matches(TIME_REGEX, { message: 'start must be HH:mm' })
+  start: string;
+
+  @ApiProperty({ example: '14:00' })
+  @Matches(TIME_REGEX, { message: 'end must be HH:mm' })
+  end: string;
+}
+
 export class CreateDailyUpdateDto {
   @ApiProperty({ example: '2024-01-15', description: 'Work date in ISO format' })
   @IsDateString()
@@ -58,6 +76,23 @@ export class CreateDailyUpdateDto {
   @Min(0.5)
   @Max(24)
   hoursWorked: number;
+
+  @ApiPropertyOptional({ example: '09:30', description: 'Work start time (HH:mm)' })
+  @IsOptional()
+  @Matches(TIME_REGEX, { message: 'startTime must be HH:mm' })
+  startTime?: string;
+
+  @ApiPropertyOptional({ example: '19:00', description: 'Work end time (HH:mm)' })
+  @IsOptional()
+  @Matches(TIME_REGEX, { message: 'endTime must be HH:mm' })
+  endTime?: string;
+
+  @ApiPropertyOptional({ type: [WorkBreakDto] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => WorkBreakDto)
+  breaks?: WorkBreakDto[];
 
   @ApiProperty({ example: 'uuid-of-user' })
   @IsUUID()
@@ -106,6 +141,23 @@ export class UpdateDailyUpdateDto {
   @Min(0.5)
   @Max(24)
   hoursWorked?: number;
+
+  @ApiPropertyOptional({ example: '09:30', description: 'Work start time (HH:mm)' })
+  @IsOptional()
+  @Matches(TIME_REGEX, { message: 'startTime must be HH:mm' })
+  startTime?: string;
+
+  @ApiPropertyOptional({ example: '19:00', description: 'Work end time (HH:mm)' })
+  @IsOptional()
+  @Matches(TIME_REGEX, { message: 'endTime must be HH:mm' })
+  endTime?: string;
+
+  @ApiPropertyOptional({ type: [WorkBreakDto] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => WorkBreakDto)
+  breaks?: WorkBreakDto[];
 
   @ApiPropertyOptional()
   @IsOptional()

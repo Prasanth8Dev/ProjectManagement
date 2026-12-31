@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { NotificationsService } from '../notifications/notifications.service';
 import { UsersService } from '../users/users.service';
 import { DailyUpdatesRepository } from './daily-updates.repository';
@@ -8,6 +8,7 @@ import {
   DailyUpdateFilterDto,
 } from './dto/daily-update.dto';
 import { createPaginatedResponse } from '../../common/utils/pagination.util';
+import { computeWorkHours } from './work-hours.util';
 import { startOfDay, endOfDay, startOfWeek, endOfWeek } from '../../common/utils/date.util';
 
 const REPLY_ROLES = ['ADMIN', 'MANAGER', 'PROJECT_MANAGER'];
@@ -109,6 +110,35 @@ export class DailyUpdatesService {
     return update;
   }
 
+  /**
+   * When start/end times are supplied, net hours are derived server-side
+   * (end - start - breaks) so the stored value can't disagree with the times.
+   */
+  private resolveWorkTimes(dto: {
+    hoursWorked?: number;
+    startTime?: string;
+    endTime?: string;
+    breaks?: Array<{ type: string; start: string; end: string }>;
+  }) {
+    if (dto.startTime && dto.endTime) {
+      try {
+        const { netHours } = computeWorkHours(dto.startTime, dto.endTime, dto.breaks ?? []);
+        return {
+          hoursWorked: netHours,
+          startTime: dto.startTime,
+          endTime: dto.endTime,
+          breaks: dto.breaks ?? [],
+        };
+      } catch (err) {
+        throw new BadRequestException((err as Error).message);
+      }
+    }
+    if (dto.startTime || dto.endTime) {
+      throw new BadRequestException('Provide both start time and end time.');
+    }
+    return { hoursWorked: dto.hoursWorked };
+  }
+
   async create(createDto: CreateDailyUpdateDto) {
     const date = startOfDay(new Date(createDto.date));
 
@@ -125,7 +155,8 @@ export class DailyUpdatesService {
         userId: createDto.userId,
         date,
         summary: createDto.summary,
-        hoursWorked: createDto.hoursWorked,
+        ...this.resolveWorkTimes(createDto),
+        hoursWorked: this.resolveWorkTimes(createDto).hoursWorked ?? createDto.hoursWorked,
         tomorrowPlan: createDto.tomorrowPlan,
         blockers: createDto.blockers,
         mood: createDto.mood,
@@ -142,7 +173,7 @@ export class DailyUpdatesService {
     try {
       return await this.dailyUpdatesRepository.update(id, {
         summary: updateDto.summary,
-        hoursWorked: updateDto.hoursWorked,
+        ...this.resolveWorkTimes(updateDto),
         tomorrowPlan: updateDto.tomorrowPlan,
         blockers: updateDto.blockers,
         mood: updateDto.mood,

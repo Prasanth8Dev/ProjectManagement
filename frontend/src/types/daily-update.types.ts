@@ -4,6 +4,12 @@ import type { Project } from './project.types';
 
 export type MoodType = number;
 
+export interface WorkBreak {
+  type: 'LUNCH' | 'BREAK';
+  start: string; // HH:mm
+  end: string; // HH:mm
+}
+
 export interface DailyWorkUpdateTask {
   id: string;
   taskId: string;
@@ -19,6 +25,9 @@ export interface DailyWorkUpdate {
   date: string;
   summary: string;
   hoursWorked: number;
+  startTime?: string | null;
+  endTime?: string | null;
+  breaks?: WorkBreak[] | null;
   tomorrowPlan?: string;
   blockers?: string;
   mood?: number;

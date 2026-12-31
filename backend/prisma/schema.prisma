@@ -710,7 +710,10 @@ model DailyWorkUpdate {
   date           DateTime @db.Date  // The work date (no time)
 
   summary        String             // Narrative of what was worked on
-  hoursWorked    Float
+  hoursWorked    Float              // Net hours (end - start - breaks); derived when times are given
+  startTime      String?            // "HH:mm"
+  endTime        String?            // "HH:mm"
+  breaks         Json?              // [{ type: 'LUNCH'|'BREAK', start: 'HH:mm', end: 'HH:mm' }]
   tomorrowPlan   String?
   blockers       String?
   mood           Int?               // Optional 1-5 morale indicator

@@ -91,6 +91,9 @@ export class DailyUpdatesRepository {
     date: Date;
     summary: string;
     hoursWorked: number;
+    startTime?: string;
+    endTime?: string;
+    breaks?: Array<{ type: string; start: string; end: string }>;
     tomorrowPlan?: string;
     blockers?: string;
     mood?: number;
@@ -109,6 +112,9 @@ export class DailyUpdatesRepository {
         date: data.date,
         summary: data.summary,
         hoursWorked: data.hoursWorked,
+        startTime: data.startTime,
+        endTime: data.endTime,
+        breaks: data.breaks as any,
         tomorrowPlan: data.tomorrowPlan,
         blockers: data.blockers,
         mood: data.mood,
@@ -138,6 +144,9 @@ export class DailyUpdatesRepository {
     data: {
       summary?: string;
       hoursWorked?: number;
+      startTime?: string;
+      endTime?: string;
+      breaks?: Array<{ type: string; start: string; end: string }>;
       tomorrowPlan?: string;
       blockers?: string;
       mood?: number;
@@ -164,6 +173,9 @@ export class DailyUpdatesRepository {
       data: {
         ...(data.summary !== undefined && { summary: data.summary }),
         ...(data.hoursWorked !== undefined && { hoursWorked: data.hoursWorked }),
+        ...(data.startTime !== undefined && { startTime: data.startTime }),
+        ...(data.endTime !== undefined && { endTime: data.endTime }),
+        ...(data.breaks !== undefined && { breaks: data.breaks as any }),
         ...(data.tomorrowPlan !== undefined && { tomorrowPlan: data.tomorrowPlan }),
         ...(data.blockers !== undefined && { blockers: data.blockers }),
         ...(data.mood !== undefined && { mood: data.mood }),

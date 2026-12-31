@@ -22,7 +22,9 @@ import { Separator } from '@/components/ui/separator';
 import { useCreateDailyUpdate, useUpdateDailyUpdate } from '@/hooks/use-daily-updates';
 import { useTasks } from '@/hooks/use-tasks';
 import { useProjects } from '@/hooks/use-projects';
-import { DailyWorkUpdate, MoodType } from '@/types/daily-update.types';
+import { DailyWorkUpdate, MoodType, WorkBreak } from '@/types/daily-update.types';
+import { WorkTimeSection } from './work-time-section';
+import { computeWorkHours, DEFAULT_LUNCH } from '@/lib/utils/work-hours';
 import { ROUTES } from '@/constants/routes';
 import { toast } from '@/components/ui/use-toast';
 import { toISODateString } from '@/lib/utils/date';
@@ -105,6 +107,14 @@ export function UpdateForm({ update, onSuccess }: UpdateFormProps) {
     update?.tasks.map((t) => t.taskId) ?? []
   );
 
+  const [startTime, setStartTime] = useState(update?.startTime ?? '');
+  const [endTime, setEndTime] = useState(update?.endTime ?? '');
+  const [breaks, setBreaks] = useState<WorkBreak[]>(
+    update ? (update.breaks ?? []) : [{ ...DEFAULT_LUNCH }]
+  );
+  const timesProvided = !!startTime && !!endTime;
+  const timeResult = timesProvided ? computeWorkHours(startTime, endTime, breaks) : null;
+
   const form = useForm<UpdateFormValues>({
     resolver: zodResolver(updateFormSchema),
     defaultValues: {
@@ -151,11 +161,24 @@ export function UpdateForm({ update, onSuccess }: UpdateFormProps) {
   };
 
   const onSubmit = (values: UpdateFormValues) => {
+    if (!!startTime !== !!endTime) {
+      toast({ title: 'Enter both start and end time', variant: 'destructive' });
+      return;
+    }
+    if (timeResult && !timeResult.ok) {
+      toast({
+        title: 'Check your work timing',
+        description: timeResult.error ?? undefined,
+        variant: 'destructive',
+      });
+      return;
+    }
     const payload = {
       userId: currentUserId,
       date: values.date,
       summary: values.summary,
-      hoursWorked: values.hoursWorked,
+      hoursWorked: timeResult && timeResult.ok ? timeResult.netHours : values.hoursWorked,
+      ...(timesProvided ? { startTime, endTime, breaks } : {}),
       tomorrowPlan: values.tomorrowPlan || undefined,
       blockers: values.blockers || undefined,
       mood: selectedMood,
@@ -233,7 +256,20 @@ export function UpdateForm({ update, onSuccess }: UpdateFormProps) {
           )}
         />
 
-        {/* Hours worked slider */}
+        {/* Work log timing: start, end, breaks */}
+        <WorkTimeSection
+          startTime={startTime}
+          endTime={endTime}
+          breaks={breaks}
+          onChange={(v) => {
+            setStartTime(v.startTime);
+            setEndTime(v.endTime);
+            setBreaks(v.breaks);
+          }}
+        />
+
+        {/* Manual hours — only when no start/end time is entered */}
+        {!timesProvided && (
         <FormField
           control={form.control}
           name="hoursWorked"
@@ -266,6 +302,7 @@ export function UpdateForm({ update, onSuccess }: UpdateFormProps) {
             </FormItem>
           )}
         />
+        )}
 
         {/* Mood */}
         <div className="space-y-2">

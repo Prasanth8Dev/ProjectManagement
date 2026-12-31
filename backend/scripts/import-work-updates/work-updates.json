@@ -1,0 +1,156 @@
+[
+  {
+    "date": "2026-11-02",
+    "summary": "Harvis iOS: Apple Watch app setup (entitlements, Info.plist); vitals manager and Men's Health models; JWT token manager."
+  },
+  {
+    "date": "2026-11-03",
+    "summary": "Smilestones: Care journey redesign (assessment fee, therapist revises areas, sessions and duration, admin notification, clash handling); referral doctor flow and website; outside-clinic referrals; new home dashboards for all roles; child progress review and chart; invoice logo.\n\nHarvis iOS: App config models; live vitals measurement panel."
+  },
+  {
+    "date": "2026-11-04",
+    "summary": "Harvis iOS: Calendar reminders (EventKit manager); sleep data model and location manager."
+  },
+  {
+    "date": "2026-11-05",
+    "summary": "Smilestones: Therapist session recording (attendance, activities); completed appointments still showing as upcoming.\n\nHarvis iOS: Mental Care: models, patient view model, clinical and list screens; Physio Care: models, patient view models and screens; My Health model and appointments view model."
+  },
+  {
+    "date": "2026-11-06",
+    "summary": "Smilestones: Android APK; default organisation code; account creation and sign-up redirect fixes; invoice PDF in mobile app; failed payment and booking date issues.\n\nHarvis iOS: API services for Care Program, Mental Care and Physio Care; Physio view models."
+  },
+  {
+    "date": "2026-11-11",
+    "summary": "Smilestones: Diet plan tracker with parent \"consumed\" option; doctor alert for skipped meals; clear notifications (web and mobile).\n\nHarvis iOS: Version 2 completed: Addiction Tracker (dashboard, setup, craving log, recovery plan, trigger analyzer); ChatBot UI with Markdown rendering; notifications list and detail; onboarding date of birth and body measurements; Men's Health dashboard and health score; mental health log; vital detail analytics, micronutrients, plans and programs, referral sheet, sleep cycle insight; API docs for Physio Care, Patient Care and Nurse Care."
+  },
+  {
+    "date": "2026-11-12",
+    "summary": "Smilestones: \"Refer a Child\" for selected doctors; referring clinic selection; dropdown cut-off fixes across roles; overdue bills; therapy area fix."
+  },
+  {
+    "date": "2026-11-13",
+    "summary": "Smilestones: Referral form (date of birth and gender required); skippable screening and assessment questions; invoice PDF download; editable appointment fee.\n\nHarvis iOS: OTP text field; Doctor Care home exercise models and service; nutrition plans screen."
+  },
+  {
+    "date": "2026-11-16",
+    "summary": "Smilestones: Screen overlay fix.\n\nHarvis iOS: Addiction Tracker view models, journal, craving history, recovery progress; care forms; habit challenges; login, create password and sign-up purchase flow; Men's Health view models (body composition, mental, sexual health, testosterone); medicine calendar, prescription orders, vital entry form; nutrition tracker screens and nutritionist list; supplement calendar; Physio clinical models."
+  },
+  {
+    "date": "2026-11-17",
+    "summary": "Harvis iOS: Diet program view model and nutrition period chart; Home Screen widgets extension created (widgets, control widget, app intent)."
+  },
+  {
+    "date": "2026-11-18",
+    "summary": "Smilestones: \"Goals\" renamed to \"Areas of Concern\"; categories and sub-categories, configurable by admin.\n\nHarvis iOS: Live Activity, Widgets and Food Compare (workout Live Activity, 149 files); automation testing phase 1 (accessibility IDs, test launch configuration); ad and app config managers, filter bar, tab bars, secure text field; forgot password and verification screens; wellness planner and program category screens, purchase views, sleep aid."
+  },
+  {
+    "date": "2026-11-19",
+    "summary": "Smilestones: Therapy fee payment options; Case Sheet tab for doctors and therapists.\n\nHarvis iOS: Video and audio players, common date picker; create habit, dropdown field; Mental Wellness home, physical wellness view model, network reachability; emergency widget."
+  },
+  {
+    "date": "2026-11-20",
+    "summary": "Smilestones: Multiple areas of concern in care proposals; weekly option; per-session fee from Fees & Cancellation; full testing and report.\n\nHarvis iOS: Habit design kit."
+  },
+  {
+    "date": "2026-11-21",
+    "summary": "Harvis iOS: Habits by day model, hormone energy view, program week stats."
+  },
+  {
+    "date": "2026-11-23",
+    "summary": "Harvis iOS: Reusable bar chart; habit tracker redesign (view model, habit rows); personal info, blood pressure and sugar vital screens."
+  },
+  {
+    "date": "2026-11-25",
+    "summary": "Harvis iOS: Sleep graph card and sleep sub-views."
+  },
+  {
+    "date": "2026-11-26",
+    "summary": "Harvis iOS: Apple Watch heart-rate view and workout manager; Men's blood pressure history; doctor appointments and schedule, health chat home; pharmacy, documents and medicine purchase; sleep day view; mental program, assessment and stress score; live activity tracking and workout GIF view; period tracker and women's health models, cycle widget, Siri intent handler."
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Smilestones: APK download link and QR code on login page; fee display changes in care proposals; app name and default organisation set to Smilestones; new APK.\n\nHarvis iOS: Diet program and recipe details; mental and physical program purchase screens, exercise detail."
+  },
+  {
+    "date": "2026-12-02",
+    "summary": "Smilestones: Database query to remove parent and child accounts."
+  },
+  {
+    "date": "2026-12-03",
+    "summary": "Harvis iOS: Supplements; Care Program (models, view models, screens); Mental Care clinical, add medicine; Physio home and billing; women's health (contraception, mood tracker, ovulation, cycle history, perimenopause, symptom checker); theme manager and enums."
+  },
+  {
+    "date": "2026-12-04",
+    "summary": "Harvis iOS: Home calendar, sign-up, change password; physical wellness home; period tracker and sleep cycle view models, ovulation tracker, women's dashboard."
+  },
+  {
+    "date": "2026-12-07",
+    "summary": "Smilestones: Database query to clear data while keeping staff accounts.\n\nHarvis iOS: Medicines view and row, nutrition plan view model; Doctor Care appointments, appointment details, patient details, voice prescription; home today goal, document details, verify order sheet."
+  },
+  {
+    "date": "2026-12-08",
+    "summary": "Harvis iOS: Doctor, Mental and Physio Care app shells; main tab view; exercise plan view model, health dashboard view model."
+  },
+  {
+    "date": "2026-12-10",
+    "summary": "Harvis iOS: Exercise plan screens, nutrition food search, nutrition plan editor."
+  },
+  {
+    "date": "2026-12-11",
+    "summary": "Harvis iOS: Ring integration (156 files) and X3 ring: committed pending work; reviewed Bluetooth code and X3 SDK, replaced the JC ring SDK with X3; live heart rate and SpO2, ring clock and user profile; pairing fixes (unfiltered scan, X3 name filter, Bluetooth-off prompt); sleep stage codes, English demo app; continuous heart rate during workouts; steps from the ring or Apple Health; pairing auto-scan."
+  },
+  {
+    "date": "2026-12-12",
+    "summary": "Smilestones: Platform Admin activity tracking, organisation-wise; WhatsApp and SMS notifications started; first WhatsApp test received.\n\nHarvis iOS: X3 vitals: automatic monitoring on connect, single heart-rate history; 24-hour vitals payload with temperature; verified X3 sleep stage codes against SDK docs."
+  },
+  {
+    "date": "2026-12-14",
+    "summary": "Smilestones: Pending requirement items (including monthly invoicing and parent-cancellation leave); test SMS and SMS delivery-status check.\n\nHarvis iOS: Added ring_name to the ring sleep payload."
+  },
+  {
+    "date": "2026-12-15",
+    "summary": "Smilestones: Message templates for each role, including referral doctor; wording and amount corrections; template document.\n\nHarvis iOS: X3 connection handling: 15-second timeout, cancel stale attempts, step-by-step logs."
+  },
+  {
+    "date": "2026-12-17",
+    "summary": "Harvis iOS: Plan schedule screen; sleep schedule API doc (normal and rotational shift)."
+  },
+  {
+    "date": "2026-12-21",
+    "summary": "Harvis iOS: Pairing list shows only rings that are switched on and nearby; fixed the same night being saved on two days (sync files it under the wake-up day); AI scan view, speech recognizer, network client."
+  },
+  {
+    "date": "2026-12-22",
+    "summary": "Harvis iOS: AI food scan (scan response, food search, meal suggestions, daily meal detail, diet plan summary, nutrition detail); subscription plans; AI food scan API contract doc."
+  },
+  {
+    "date": "2026-12-23",
+    "summary": "Smilestones: Client's message wording applied.\n\nHarvis iOS: Starter screen, Razorpay payment result."
+  },
+  {
+    "date": "2026-12-24",
+    "summary": "Harvis iOS: ChatBot icon, daily check-in cards (new artwork), splash screen."
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Smilestones: Templates matched to Meta approval; all 31 templates accepted by WhatsApp; testing from real app actions; app and map links; overdue reminder fix; Android App Links setup; Android preview build.\n\nHarvis iOS: Add medicine and supplement row."
+  },
+  {
+    "date": "2026-12-28",
+    "summary": "Smilestones: Production website build.\n\nHarvis iOS: Nurse Care (models, view models, app view, handover notes, patient profile); Doctor Care models and patient details view model; create account and gender screens, live vital measurer; nutrition tracker, recipe list, edit profile and profile settings, assessment; API protocol, JWT request interceptor, workout Live Activity widget; wrote the ring sleep-fetch spec for iOS and Android."
+  },
+  {
+    "date": "2026-12-29",
+    "summary": "Harvis iOS: Create account view model, profile data, project configuration."
+  },
+  {
+    "date": "2026-12-30",
+    "summary": "Smilestones: Domain changed to smilestones.harvishealth.net; live site WhatsApp check; connection logs added; new server package built."
+  },
+  {
+    "date": "2026-12-31",
+    "tomorrowPlan": "Smilestones: deploy the new backend and check the logs; get DLT template IDs for SMS; upload the new APK and download page and confirm the app link opens the app. Harvis iOS: commit the work done since 11 Dec; device-test the X3 ring end to end (pairing, sync, sleep, vitals, workout heart rate); apply the wake-up-day sleep fix to the H Band ring; delete the duplicate 19 Dec sleep record on the backend.",
+    "blockers": "Smilestones: WhatsApp messages are not arriving from the live server; SMS needs DLT template IDs.",
+    "summary": "Daily work update for Smilestones and Harvis iOS."
+  }
+]

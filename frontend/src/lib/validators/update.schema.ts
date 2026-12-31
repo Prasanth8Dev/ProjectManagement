@@ -4,6 +4,11 @@ export const createDailyUpdateSchema = z.object({
   date: z.string().min(1, 'Date is required'),
   summary: z.string().min(1, 'Summary is required'),
   hoursWorked: z.number().min(0).max(24),
+  startTime: z.string().optional(),
+  endTime: z.string().optional(),
+  breaks: z
+    .array(z.object({ type: z.enum(['LUNCH', 'BREAK']), start: z.string(), end: z.string() }))
+    .optional(),
   tomorrowPlan: z.string().optional(),
   blockers: z.string().optional(),
   mood: z.number().min(1).max(5).optional(),

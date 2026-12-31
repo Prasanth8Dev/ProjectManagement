@@ -18,6 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { formatTime12h, formatMinutes, computeWorkHours, STANDARD_WORK_MINUTES } from '@/lib/utils/work-hours';
 import { UpdateReplies } from '@/components/features/updates/update-replies';
 import { cn } from '@/lib/utils/cn';
 
@@ -75,10 +76,58 @@ export default function UpdateDetailPage() {
                   {update.hoursWorked}h worked
                 </span>
               )}
+              {update?.startTime && update?.endTime && (
+                <span>
+                  {formatTime12h(update.startTime)} – {formatTime12h(update.endTime)}
+                </span>
+              )}
             </div>
           </div>
         </div>
       )}
+
+      {/* Work timing + breaks */}
+      {update?.startTime && update?.endTime && (() => {
+        const r = computeWorkHours(update.startTime!, update.endTime!, update.breaks ?? []);
+        return (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Work Timing</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex flex-wrap gap-x-8 gap-y-1">
+                <span>
+                  <span className="text-muted-foreground">Start:</span> {formatTime12h(update.startTime)}
+                </span>
+                <span>
+                  <span className="text-muted-foreground">End:</span> {formatTime12h(update.endTime)}
+                </span>
+                {r.ok && (
+                  <span>
+                    <span className="text-muted-foreground">Net:</span> {formatMinutes(r.netMinutes)}
+                    {r.diffMinutes !== 0 && (
+                      <span className={r.diffMinutes < 0 ? 'text-amber-600' : 'text-green-600'}>
+                        {' '}
+                        ({formatMinutes(r.diffMinutes)} {r.diffMinutes < 0 ? 'short of' : 'over'}{' '}
+                        {formatMinutes(STANDARD_WORK_MINUTES)})
+                      </span>
+                    )}
+                  </span>
+                )}
+              </div>
+              {(update.breaks?.length ?? 0) > 0 && (
+                <ul className="space-y-1 text-muted-foreground">
+                  {update.breaks!.map((b, i) => (
+                    <li key={i}>
+                      {b.type === 'LUNCH' ? 'Lunch' : 'Break'}: {formatTime12h(b.start)} – {formatTime12h(b.end)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        );
+      })()}
 
       {/* Summary */}
       <Card>
